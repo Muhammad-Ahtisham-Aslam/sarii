@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Saira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float-up {
+            0% { 
+                transform: translateY(10vh) scale(0.3) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            100% { 
+                transform: translateY(-110vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes flower-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+        
+        .flower {
+            position: absolute;
+            opacity: 0.7;
+            animation: flower-float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+        
+        .flower-rotate {
+            animation: flower-float 7s ease-in-out infinite, rotate 20s linear infinite;
+        }
+        
+        .heart-beat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.08); }
+        }
+        
+        .heart-surprise {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            animation: float-up 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: 30;
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-pink-100 to-rose-200 min-h-screen overflow-hidden relative flex flex-col justify-between font-sans selection:bg-pink-200">
+    
+    <div id="flowers-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+    
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8 z-10">
+        <div class="w-full max-w-md bg-white/70 backdrop-blur-md rounded-3xl p-6 sm:p-8 md:p-10 shadow-[0_8px_32px_0_rgba(244,63,94,0.15)] border border-white/40 text-center transform transition-all duration-500 hover:shadow-[0_12px_40px_0_rgba(244,63,94,0.25)] hover:-translate-y-1">
+            
+            <div class="heart-beat text-5xl sm:text-6xl md:text-7xl mb-4 drop-shadow-sm select-none">🌸</div>
+            
+            <h1 class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-pink-600 to-rose-500 bg-clip-text text-transparent tracking-wide mb-2">
+                Dear Saira
+            </h1>
+            
+            <p id="mainMessage" class="text-rose-600/90 text-sm sm:text-base md:text-lg font-medium max-w-xs mx-auto leading-relaxed mb-6 transition-all duration-300">
+                You're as beautiful and special as these flowers!
+            </p>
+            
+            <div class="bg-gradient-to-r from-rose-50/80 to-pink-50/80 rounded-2xl p-4 sm:p-5 border border-pink-100/50 shadow-inner mb-6 sm:mb-8">
+                <p class="text-rose-800 italic text-xs sm:text-sm md:text-base leading-relaxed">
+                    "A flower doesn't think of competing with the flower next to it. It just blooms."
+                </p>
+                <p class="text-rose-500 font-semibold text-[11px] sm:text-xs tracking-wider uppercase mt-2">
+                    — Zen Shin
+                </p>
+            </div>
+            
+            <button id="surpriseBtn" class="w-full sm:w-auto bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] shadow-md hover:shadow-xl tracking-wide text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-offset-2">
+                Click for a Surprise!
+            </button>
+        </div>
+    </main>
+
+    <footer class="w-full text-center text-rose-700/80 text-xs sm:text-sm font-medium tracking-wide py-4 px-4 bg-gradient-to-t from-pink-100/40 to-transparent z-10 select-none">
+        This is a small gift for you from your bestfriend <span class="font-bold text-pink-600">Muhammad Ahtisham Aslam</span>
+    </footer>
+
+    <script>
+        // Flower configurations
+        const flowers = ['🌸', '🌺', '🌷', '🌹', '🌻', '🌼', '💐', '🏵️'];
+        const colors = ['text-pink-300', 'text-pink-400', 'text-rose-300', 'text-rose-400', 'text-amber-300'];
+        
+        function createFlowers() {
+            const container = document.getElementById('flowers-container');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            container.innerHTML = '';
+            
+            // Scaled density based on device width
+            const flowerCount = width < 640 ? 15 : 28;
+            
+            // Create uniformly distributed pleasant looking floating layer
+            for (let i = 0; i < flowerCount; i++) {
+                const flower = document.createElement('div');
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Responsive sizing
+                const isMobile = width < 640;
+                const sizeClass = isMobile ? (Math.random() > 0.5 ? 'text-lg' : 'text-xl') : (Math.random() > 0.5 ? 'text-2xl' : 'text-3xl');
+                
+                flower.className = `flower ${randomColor} ${sizeClass}`;
+                
+                // Perfectly spread positions
+                const left = Math.random() * (width - 40);
+                const top = Math.random() * (height - 40);
+                
+                flower.style.left = `${left}px`;
+                flower.style.top = `${top}px`;
+                flower.style.animationDelay = `${Math.random() * -6}s`; // Negative delay fixes initial pop-in
+                flower.style.animationDuration = `${6 + Math.random() * 6}s`;
+                
+                if (Math.random() > 0.5) {
+                    flower.classList.add('flower-rotate');
+                }
+                
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                container.appendChild(flower);
+            }
+        }
+        
+        // Surprise Floating Hearts Logic
+        document.getElementById('surpriseBtn').addEventListener('click', function() {
+            const messages = [
+                "You're amazing!",
+                "Your smile brightens every day!",
+                "The world is better with you in it!",
+                "You're one in a million!",
+                "Your kindness is contagious!",
+                "You're stronger than you think!",
+                "Your friendship is a gift!"
+            ];
+            
+            const heartCount = window.innerWidth < 640 ? 18 : 28;
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-surprise';
+                    
+                    // Mix colors dynamically
+                    const heartColors = ['text-pink-500', 'text-rose-500', 'text-red-400', 'text-pink-400'];
+                    heart.classList.add(heartColors[Math.floor(Math.random() * heartColors.length)]);
+                    
+                    // Sizing variety
+                    const sizes = ['text-lg', 'text-xl', 'text-2xl', 'text-3xl'];
+                    heart.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+                    
+                    // Dynamic horizontal positions across the entire viewport width
+                    heart.style.left = `${5 + Math.random() * 90}vw`;
+                    
+                    const duration = 3.5 + Math.random() * 2;
+                    heart.style.animationDuration = `${duration}s`;
+                    
+                    // Emoji type variation
+                    heart.innerHTML = Math.random() > 0.25 ? '❤️' : flowers[Math.floor(Math.random() * flowers.length)];
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => { heart.remove(); }, duration * 1000);
+                }, i * 80);
+            }
+            
+            // Smoothly update message text
+            const mainMessage = document.getElementById('mainMessage');
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            mainMessage.style.opacity = 0;
+            setTimeout(() => {
+                mainMessage.textContent = randomMessage;
+                mainMessage.style.opacity = 1;
+            }, 200);
+        });
+        
+        // Window listeners for perfect responsiveness on layout change
+        window.addEventListener('DOMContentLoaded', createFlowers);
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(createFlowers, 200);
+        });
+    </script>
+</body>
+</html>
